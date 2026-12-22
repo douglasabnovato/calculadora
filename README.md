@@ -1,4 +1,4 @@
-> **Projeto de estudo (N1).** Estado conferido em 16/11/2026: 10 de 10 critérios aplicáveis atendidos, MVP finalizado. Os 21 alertas do Dependabot de desenvolvimento estão aceitos na [ADR-004](docs/adr/ADR-004-alertas-de-desenvolvimento-aceitos.md). Detalhes em [docs/MVP.md](docs/MVP.md) e plano do ciclo em [docs/PLANO-DE-ACAO.md](docs/PLANO-DE-ACAO.md).
+> **Projeto de estudo (N1).** Estado conferido em 21/12/2026: 9 de 10 critérios aplicáveis atendidos, MVP não finalizado. Em 21/12/2026, o critério 9 voltou a Parcial: 8 alertas abertos do Dependabot sem decisão (8 de desenvolvimento; 1 crítico). Em 16/11/2026, os 21 alertas do Dependabot de desenvolvimento foram aceitos na [ADR-004](docs/adr/ADR-004-alertas-de-desenvolvimento-aceitos.md). Detalhes em [docs/MVP.md](docs/MVP.md) e plano do ciclo em [docs/PLANO-DE-ACAO.md](docs/PLANO-DE-ACAO.md).
 
 <h4 align="center"> 
   Calculadora - React.js
@@ -13,7 +13,7 @@
 Site publicado: [calculadora-thema.netlify.app](https://calculadora-thema.netlify.app/) (HTTP 200 em 18/11/2026). O ciclo de 16/11/2026 já está na `main` e no site (PRs [#29](https://github.com/douglasabnovato/calculadora/pull/29), [#37](https://github.com/douglasabnovato/calculadora/pull/37) e [#40](https://github.com/douglasabnovato/calculadora/pull/40)): o pacote publicado tem o botão "Copiar resultado" (18/11/2026).
 
 **O que foi feito**
-- Alertas do Dependabot ligados pelo responsável em 16/11/2026: 30 dos 51 corrigidos só no `package-lock.json`, sem versão maior ([#39](https://github.com/douglasabnovato/calculadora/pull/39)); os 21 que restam são só de desenvolvimento (nada vai para o site) e ficam aceitos na [ADR-004](docs/adr/ADR-004-alertas-de-desenvolvimento-aceitos.md), pela regra geral do responsável, até a troca pelo Vite ([#22](https://github.com/douglasabnovato/calculadora/issues/22)). Critério 9 em "Atende": 10 de 10 critérios e Finalizado "sim".
+- Alertas do Dependabot ligados pelo responsável em 16/11/2026: 30 dos 51 corrigidos só no `package-lock.json`, sem versão maior ([#39](https://github.com/douglasabnovato/calculadora/pull/39)); os 21 que restam são só de desenvolvimento (nada vai para o site) e ficam aceitos na [ADR-004](docs/adr/ADR-004-alertas-de-desenvolvimento-aceitos.md), pela regra geral do responsável, até a troca pelo Vite ([#22](https://github.com/douglasabnovato/calculadora/issues/22)). Critério 9 em "Atende" naquele dia: 10 de 10 critérios e Finalizado "sim".
 - Teste no navegador (Playwright) do fluxo principal, com axe nos temas Vivo e Dark e no erro, Tab, foco visível e Esc; job `e2e` no CI ([#35](https://github.com/douglasabnovato/calculadora/pull/35)).
 - O axe achou um nome falado errado na tecla AC (WCAG 2.5.3); agora é "AC, limpar tudo" ([#35](https://github.com/douglasabnovato/calculadora/pull/35)).
 - Botão "Copiar resultado" e Ctrl+C, com erro claro sem a Clipboard API ([#35](https://github.com/douglasabnovato/calculadora/pull/35)).
