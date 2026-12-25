@@ -1,5 +1,7 @@
 # Avaliação — calculadora
 
+> **Registro histórico, de 30/10/2026.** O endereço do Render citado abaixo saiu do README; o site fica na Netlify. O estado de hoje está em [MVP.md](MVP.md).
+
 > Data: 30/10/2026 · Base: `8a86e20`. Teste automático em cópia limpa, no Windows com Node 24; links testados uma vez.
 
 ## Execução
