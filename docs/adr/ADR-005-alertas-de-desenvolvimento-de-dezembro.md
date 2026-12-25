@@ -39,7 +39,7 @@ Aceitar os 11, pela mesma regra da ADR-004: não atrapalham a produção. Os ale
 
 ## Melhoria possível
 
-Cinco dos 11 têm correção dentro da faixa que os pacotes pais já aceitam: #60, #61, #64, #71 e #77. Atualizar só o `package-lock.json` resolveria esses cinco, sem versão maior. Fica como melhoria, junto da #22, e não foi feita agora. Os outros seis, com o crítico (#66), dependem da troca do Create React App pelo Vite (#22).
+Cinco dos 11 têm correção dentro da faixa que os pacotes pais já aceitam: #60, #61, #64, #71 e #77. Atualizar só o `package-lock.json` resolveria esses cinco, sem versão maior. Fica como melhoria, junto da #22, e não foi feita agora. O #87 não entra nessa conta: a cópia 7.1.6 do `postcss-selector-parser` teria correção, mas a 6.1.6 ficaria, e o alerta continuaria aberto. Os outros seis, com o crítico (#66), dependem da troca do Create React App pelo Vite (#22).
 
 ## Consequências
 

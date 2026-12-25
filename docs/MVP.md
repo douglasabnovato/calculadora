@@ -55,7 +55,7 @@ Memória e calculadora científica. Histórico das contas (#19) e migração par
 
 ## Histórico
 
-- 25/12/2026: o responsável aceitou os 11 alertas sem decisão (os 8 de 21/12 e os nº 82, 84 e 87), todos de desenvolvimento, na ADR-005. 30 abertos, 30 com decisão. Critério 9: Parcial → Atende. Resumo: 9 → 10 de 10. Finalizado: não → sim. No mesmo dia, README reescrito, com o histórico em [HISTORICO.md](HISTORICO.md), print atual e arquivo LICENSE.
+- 25/12/2026: o responsável aceitou os 11 alertas sem decisão (os 8 de 21/12 e os nº 82, 84 e 87), todos de desenvolvimento, na ADR-005. 30 abertos, 30 com decisão. Critério 9: Parcial → Atende. Resumo: 9 → 10 de 10. Finalizado: não → sim. No mesmo dia, README reescrito, com o histórico em [HISTORICO.md](HISTORICO.md), prints atuais e arquivo LICENSE.
 - 21/12/2026: 8 alertas abertos do Dependabot sem decisão (8 de desenvolvimento; 1 crítico). Critério 9: Atende → Parcial. Resumo: 10 → 9 de 10; Finalizado: sim → não. Os outros 19 abertos seguem cobertos pela ADR-004.
 - 16/11/2026, 14:58: regra geral por ADR do responsável. Critério 9: Parcial → Atende (21 alertas de desenvolvimento aceitos na ADR-004; 30 corrigidos na sprint-19, PR #39; 0 sem decisão). Resumo 9 → 10 de 10. Finalizado: não → sim.
 - 16/11/2026, 12:00: alertas do Dependabot ligados. Critério 9 segue Parcial, com motivo novo (21 alertas sem correção nem decisão, #38; 30 corrigidos só na sprint, PR #39). Finalizado: sim → não. Resumo segue 9 de 10.

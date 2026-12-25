@@ -107,4 +107,8 @@ Registrada em arquivo próprio: [`adr/ADR-005-alertas-de-desenvolvimento-de-deze
 ## 6. Fora do escopo
 
 - Memória (M+/M−) e calculadora científica.
-- Ainda não feitos: histórico de contas (#19) e migração do CRA para o Vite (#22).
+
+## 7. Ainda não feito
+
+- Histórico de contas (#19).
+- Migração do CRA para o Vite (#22).
