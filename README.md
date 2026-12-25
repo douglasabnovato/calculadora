@@ -1,11 +1,11 @@
-> **Projeto de estudo (N1).** Estado conferido em 21/12/2026: 9 de 10 critérios aplicáveis atendidos, MVP não finalizado. Em 21/12/2026, o critério 9 voltou a Parcial: 8 alertas abertos do Dependabot sem decisão (8 de desenvolvimento; 1 crítico). Em 16/11/2026, os 21 alertas do Dependabot de desenvolvimento foram aceitos na [ADR-004](docs/adr/ADR-004-alertas-de-desenvolvimento-aceitos.md). Detalhes em [docs/MVP.md](docs/MVP.md) e plano do ciclo em [docs/PLANO-DE-ACAO.md](docs/PLANO-DE-ACAO.md).
+> **Projeto de estudo (N1).** Estado conferido em 25/12/2026: 9 de 10 critérios aplicáveis atendidos, MVP não finalizado. O critério 9 está Parcial desde 21/12/2026. Em 25/12/2026, o Dependabot tem 30 alertas abertos, todos de desenvolvimento: 19 aceitos e 11 sem decisão (1 crítico). Nenhum chega ao site. Os aceitos estão na [ADR-004](docs/adr/ADR-004-alertas-de-desenvolvimento-aceitos.md). Detalhes em [docs/MVP.md](docs/MVP.md) e plano do ciclo em [docs/PLANO-DE-ACAO.md](docs/PLANO-DE-ACAO.md).
 
 <h4 align="center"> 
   Calculadora - React.js
 </h4>   
 
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;"> 
-  <img alt="Calculadora" title="#Calculadora" src="./.github/tela-1.jpg" width="600px"> 
+  <img alt="Tela da calculadora no tema Vivo, com a conta 12 × 3 no visor" title="#Calculadora" src="./.github/tela-2026-12-25.png" width="600px"> 
 </p> 
 
 ## Estado e próximos passos (ciclo de 16/11/2026)
@@ -25,7 +25,7 @@ Site publicado: [calculadora-thema.netlify.app](https://calculadora-thema.netlif
 **O que queremos fazer**
 
 Os 3 próximos passos (rótulo `proximo-passo`, regra de 18/11/2026):
-- [#22](https://github.com/douglasabnovato/calculadora/issues/22) Trocar o Create React App pelo Vite. Tira os 21 alertas de desenvolvimento aceitos na ADR-004.
+- [#22](https://github.com/douglasabnovato/calculadora/issues/22) Trocar o Create React App pelo Vite. Tira os alertas de desenvolvimento, que vêm todos do `react-scripts` (30 abertos em 25/12/2026).
 - [#33](https://github.com/douglasabnovato/calculadora/issues/33) Conferir com um leitor de tela real.
 - [#19](https://github.com/douglasabnovato/calculadora/issues/19) Histórico das últimas contas da sessão.
 

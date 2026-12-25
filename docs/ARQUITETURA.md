@@ -5,7 +5,7 @@
 | Nível | Elemento | Descrição |
 |---|---|---|
 | Contexto | Pessoa → calcAPP | SPA estática, sem back-end e sem dados pessoais |
-| Contêiner | SPA React 18 (CRA 5) | Hospedada de graça no GitHub Pages ou Vercel |
+| Contêiner | SPA React 18 (CRA 5) | Hospedada de graça na Netlify, com a pasta `build/` ([DEPLOY.md](DEPLOY.md)) |
 | Componentes | `App` → `Header`, `Calculator`, `Footer`; `Calculator` → `Display`, `Button` | `Calculator` só despacha ações para a FSM |
 
 ```mermaid
@@ -21,13 +21,20 @@ flowchart LR
 ```
 src/
 ├── core/
-│   ├── calculator.js        (novo) FSM pura: reducer, compute, formatNumber, keyToAction
-│   └── calculator.test.js   (novo) 20 testes unitários
-├── main/Calculator.jsx      (reescrito) componente de função com useReducer + teclado
+│   ├── calculator.js        FSM pura: reducer, compute, formatNumber, keyToAction
+│   ├── calculator.test.js   30 testes da máquina de estados
+│   ├── clipboard.js         cópia do resultado, com erro claro sem a Clipboard API
+│   └── clipboard.test.js    3 testes da cópia
+├── main/
+│   ├── Calculator.jsx       componente de função com useReducer + teclado
+│   └── Calculator.test.js   14 testes de interface e teclado
 ├── components/              Button, Display (acessíveis), Header (aria-pressed), Footer
 ├── App.jsx                  tema com preferência do sistema + localStorage
+├── App.test.js              4 testes de tema e layout
 └── index.js                 React 18 (createRoot)
 ```
+
+São 51 testes no Jest. O teste no navegador (5, com axe) fica em `e2e/fluxo.e2e.js`.
 
 ## 3. Modelo de estado (máquina de estados finita)
 
@@ -77,7 +84,7 @@ Regras numéricas:
 ### ADR-001 — FSM pura fora do React
 
 - **Decisão:** toda regra em `core/calculator.js` como função `(estado, ação) → estado`, usada com `useReducer`.
-- **Consequência:** 20 testes unitários rodam sem renderizar nada; a UI fica só com apresentação e eventos.
+- **Consequência:** os 30 testes da máquina de estados rodam sem renderizar nada; a UI fica só com apresentação e eventos.
 
 ### ADR-002 — React 18 e react-scripts 5
 
@@ -91,9 +98,9 @@ Regras numéricas:
 
 ### ADR-004 — Aceitar os alertas de desenvolvimento do Dependabot
 
-Registrada em arquivo próprio: [`adr/ADR-004-alertas-de-desenvolvimento-aceitos.md`](adr/ADR-004-alertas-de-desenvolvimento-aceitos.md). Os 21 alertas presos ao `react-scripts` 5.0.1 não chegam ao site (16/11/2026).
+Registrada em arquivo próprio: [`adr/ADR-004-alertas-de-desenvolvimento-aceitos.md`](adr/ADR-004-alertas-de-desenvolvimento-aceitos.md). Os 21 alertas presos ao `react-scripts` 5.0.1 não chegam ao site (16/11/2026). Em 25/12/2026, 19 deles seguem abertos, e há 11 mais novos, fora da ADR-004 e sem decisão ([MVP.md](MVP.md), critério 9).
 
 ## 6. Fora do escopo
 
-- Porcentagem, troca de sinal, memória (M+/M−) e histórico de contas.
-- Migração do CRA para Vite (recomendada em ciclo próprio).
+- Memória (M+/M−) e calculadora científica.
+- Ainda não feitos: histórico de contas (#19) e migração do CRA para o Vite (#22).

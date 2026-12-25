@@ -1,5 +1,7 @@
 # Plano estratégico — calculadora
 
+> **Registro histórico, de 30/10/2026.** As situações da tabela são daquele dia. O estado de hoje está em [MVP.md](MVP.md).
+
 > Criado em 30/10/2026. Diagnóstico em `AVALIACAO.md`.
 
 ## Objetivo
