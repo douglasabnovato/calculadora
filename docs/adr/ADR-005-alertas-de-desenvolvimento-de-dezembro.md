@@ -1,8 +1,9 @@
-# ADR-005 — Aceitar os 11 alertas de desenvolvimento de dezembro
+# ADR-005 — Alertas de desenvolvimento de dezembro: 6 corrigidos e 5 aceitos
 
 - **Situação:** Aceita.
 - **Data:** 25/12/2026.
 - **Decisão do responsável, repassada pelo Líder em 25/12/2026:** "Aceitar os 11"
+- **Revisão, no mesmo dia:** 6 dos 11 passaram a corrigidos, só no `package-lock.json`. O aceite vale para os outros 5: #66, #76, #79, #82 e #84.
 - **Alcance:** só este repositório e só o registro. Os alertas não foram dispensados no GitHub.
 - **Complementa:** a [ADR-004](ADR-004-alertas-de-desenvolvimento-aceitos.md), que cobre os alertas de 16/11/2026.
 
@@ -35,15 +36,21 @@ O `terser` escreve o JavaScript que vai ao ar, mas o pacote em si não vai. O al
 
 ## Decisão
 
-Aceitar os 11, pela mesma regra da ADR-004: não atrapalham a produção. Os alertas seguem abertos no GitHub. A correção de verdade é trocar o Create React App pelo Vite (#22).
+**Corrigidos (6):** #60, #61, #64, #71, #77 e #87. As versões novas cabem na faixa que os pacotes pais já aceitam, sem versão maior:
 
-## Melhoria possível
+| Pacote | De | Para | Alertas |
+|---|---|---|---|
+| `http-proxy-middleware` | 2.0.10 | 2.0.12 | #60 |
+| `cross-spawn` | 7.0.6 | 7.1.2 | #61 e #77 |
+| `terser` | 5.51.2 | 5.51.4 | #64 |
+| `node-forge` | 1.4.3 | 1.4.5 | #71 |
+| `postcss-selector-parser` | 7.1.6 (2 cópias) | 7.2.1 | #87 |
 
-Seis dos 11 têm correção dentro da faixa que os pacotes pais já aceitam: #60, #61, #64, #71, #77 e #87. O #87 só atinge a linha 7 do `postcss-selector-parser`; a cópia 6.1.6 está fora da faixa vulnerável. Atualizar só o `package-lock.json` resolveria os seis, sem versão maior. Fica como melhoria, junto da #22, e não foi feita agora.
+O #87 só atinge a linha 7 do `postcss-selector-parser`; a cópia 6.1.6 está fora da faixa vulnerável. Os alertas fecham no GitHub quando o `package-lock.json` chegar à `main`.
 
-Em 25/12/2026, o Dependabot abriu um PR para cada pacote desses (#47 a #51), direto para a `main`. Os cinco estão com o CI vermelho, porque o `package-lock.json` gerado perdeu o `yaml@2.9.1` e o `npm ci` para.
+As versões são as que o Dependabot propôs nos PRs #47 a #51. Aqueles PRs falhavam no `npm ci`, porque tiravam do `package-lock.json` o `yaml` 2.9.1; aqui ele foi mantido.
 
-Os outros cinco, com o crítico (#66), dependem da troca do Create React App pelo Vite (#22).
+**Aceitos (5):** #66 (crítico), #76, #79, #82 e #84, pela mesma regra da ADR-004: não atrapalham a produção. Seguem abertos no GitHub. A correção deles depende da troca do Create React App pelo Vite (#22).
 
 ## Consequências
 

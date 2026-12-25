@@ -100,9 +100,9 @@ Regras numéricas:
 
 Registrada em arquivo próprio: [`adr/ADR-004-alertas-de-desenvolvimento-aceitos.md`](adr/ADR-004-alertas-de-desenvolvimento-aceitos.md). Os 21 alertas presos ao `react-scripts` 5.0.1 não chegam ao site (16/11/2026).
 
-### ADR-005 — Aceitar os alertas de desenvolvimento de dezembro
+### ADR-005 — Alertas de desenvolvimento de dezembro
 
-Registrada em arquivo próprio: [`adr/ADR-005-alertas-de-desenvolvimento-de-dezembro.md`](adr/ADR-005-alertas-de-desenvolvimento-de-dezembro.md). Cobre os 11 alertas que surgiram depois da ADR-004; nenhum chega ao site (25/12/2026).
+Registrada em arquivo próprio: [`adr/ADR-005-alertas-de-desenvolvimento-de-dezembro.md`](adr/ADR-005-alertas-de-desenvolvimento-de-dezembro.md). Dos 11 alertas que surgiram depois da ADR-004, 6 foram corrigidos no `package-lock.json` e 5 foram aceitos; nenhum chega ao site (25/12/2026).
 
 ## 6. Fora do escopo
 
