@@ -94,7 +94,6 @@ O desenho completo e as outras decisões estão em [docs/ARQUITETURA.md](docs/AR
 - [#33](https://github.com/douglasabnovato/calculadora/issues/33) Conferir com um leitor de tela real.
 - [#19](https://github.com/douglasabnovato/calculadora/issues/19) Mostrar o histórico das últimas contas.
 - [#18](https://github.com/douglasabnovato/calculadora/issues/18) Publicar só depois de o CI passar na `main`.
-- [#30](https://github.com/douglasabnovato/calculadora/issues/30) Exigir o teste no navegador antes de cada merge na `main`.
 
 ## Documentação
 

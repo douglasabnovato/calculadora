@@ -29,7 +29,7 @@ Prova de que os 11 não chegam ao site, 25/12/2026, na sprint `9665652`:
 | #76 | `webpack-dev-middleware` 5.3.4 | alta | 7.4.6 | Só no `npm start` local |
 | #79 | `css-what` 3.4.2 e 6.2.2 | média | 8.1.0 | Otimização de SVG no build |
 | #82, #84 | `domutils` 1.7.0 e 2.8.0 | média e alta | 4.1.0 | Otimização de SVG e do HTML no build |
-| #87 | `postcss-selector-parser` 6.1.6 e 7.1.6 | média | 7.1.8 | Processa o CSS no build |
+| #87 | `postcss-selector-parser` 7.1.6 (2 cópias) | média | 7.1.8 | Processa o CSS no build |
 
 O `terser` escreve o JavaScript que vai ao ar, mas o pacote em si não vai. O alerta é sobre o mapa de código revelar o código-fonte, e o deste projeto já é público no GitHub.
 
@@ -39,7 +39,11 @@ Aceitar os 11, pela mesma regra da ADR-004: não atrapalham a produção. Os ale
 
 ## Melhoria possível
 
-Cinco dos 11 têm correção dentro da faixa que os pacotes pais já aceitam: #60, #61, #64, #71 e #77. Atualizar só o `package-lock.json` resolveria esses cinco, sem versão maior. Fica como melhoria, junto da #22, e não foi feita agora. O #87 não entra nessa conta: a cópia 7.1.6 do `postcss-selector-parser` teria correção, mas a 6.1.6 ficaria, e o alerta continuaria aberto. Os outros seis, com o crítico (#66), dependem da troca do Create React App pelo Vite (#22).
+Seis dos 11 têm correção dentro da faixa que os pacotes pais já aceitam: #60, #61, #64, #71, #77 e #87. O #87 só atinge a linha 7 do `postcss-selector-parser`; a cópia 6.1.6 está fora da faixa vulnerável. Atualizar só o `package-lock.json` resolveria os seis, sem versão maior. Fica como melhoria, junto da #22, e não foi feita agora.
+
+Em 25/12/2026, o Dependabot abriu um PR para cada pacote desses (#47 a #51), direto para a `main`. Os cinco estão com o CI vermelho, porque o `package-lock.json` gerado perdeu o `yaml@2.9.1` e o `npm ci` para.
+
+Os outros cinco, com o crítico (#66), dependem da troca do Create React App pelo Vite (#22).
 
 ## Consequências
 

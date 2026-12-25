@@ -27,9 +27,9 @@ Os 3 próximos passos (rótulo `proximo-passo`, regra de 18/11/2026):
 
 Com o responsável:
 - [#34](https://github.com/douglasabnovato/calculadora/issues/34) Mesclar o ciclo de 16/11/2026 na `main`: cumprida em 16/11/2026, falta fechar. As #20 e #21 foram fechadas em 18/11/2026.
-- [#31](https://github.com/douglasabnovato/calculadora/issues/31) Alertas do Dependabot: ligados em 16/11/2026; falta ligar as atualizações de segurança.
+- [#31](https://github.com/douglasabnovato/calculadora/issues/31) Alertas do Dependabot: ligados em 16/11/2026; as atualizações de segurança foram ligadas em 25/12/2026.
 - [#18](https://github.com/douglasabnovato/calculadora/issues/18) Publicar na Netlify só depois do CI da `main` (passo a passo em `docs/DEPLOY.md`).
-- [#30](https://github.com/douglasabnovato/calculadora/issues/30) Exigir o check `e2e` no ruleset da `main`.
+- [#30](https://github.com/douglasabnovato/calculadora/issues/30) Exigir o check `e2e` no ruleset da `main`: feito em 25/12/2026.
 - [#23](https://github.com/douglasabnovato/calculadora/issues/23) Registrar o que o projeto ensinou e decidir o futuro dele.
 
 Fora do nível N1: colar um número no visor ([#32](https://github.com/douglasabnovato/calculadora/issues/32), fechada como não planejada em 18/11/2026).
@@ -93,8 +93,8 @@ Desenvolvimento de uma calculadora web responsiva com forte foco em experiência
 ### Próximos passos
 - [x] Proteger a `main` (ruleset `principal-protegida`, 10/11/2026)
 - [ ] Publicar só depois do CI da `main` ([#18](https://github.com/douglasabnovato/calculadora/issues/18), responsável)
-- [ ] Exigir o `e2e` na `main` ([#30](https://github.com/douglasabnovato/calculadora/issues/30), responsável)
-- [x] Ligar os alertas do Dependabot ([#31](https://github.com/douglasabnovato/calculadora/issues/31), responsável, 16/11/2026); falta ligar as atualizações de segurança
+- [x] Exigir o `e2e` na `main` ([#30](https://github.com/douglasabnovato/calculadora/issues/30), responsável, 25/12/2026)
+- [x] Ligar os alertas do Dependabot ([#31](https://github.com/douglasabnovato/calculadora/issues/31), responsável, 16/11/2026); atualizações de segurança ligadas em 25/12/2026
 - [x] Mesclar o ciclo de 16/11 na `main` ([#34](https://github.com/douglasabnovato/calculadora/issues/34), responsável, 16/11/2026); #20 e #21 fechadas em 18/11/2026
 - [ ] Histórico das contas ([#19](https://github.com/douglasabnovato/calculadora/issues/19))
 - [ ] Conferir com um leitor de tela real ([#33](https://github.com/douglasabnovato/calculadora/issues/33))
