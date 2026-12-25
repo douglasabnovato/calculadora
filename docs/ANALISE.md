@@ -1,5 +1,7 @@
 # Análise do projeto — Calculadora (calcAPP)
 
+> **Registro histórico, de 27/09/2026.** As seções 2 a 4 mostram o projeto antes das correções: o que aparece como "Não atende" ou "Não existe" foi feito no mesmo ciclo (seção 5). O estado de hoje está em [MVP.md](MVP.md).
+
 > Data da análise: 27/09/2026 · Branch analisada: `main` · Grupo: **front-end puro (SPA)**
 
 ## 1. Contexto de produto
@@ -87,6 +89,7 @@ Funcionalidade: Calcular
   Cenário: Teclado físico
     Quando digito "12*3" e Enter no teclado
     Então o visor mostra 36
+```
 
 ## 5. Nota depois do ciclo de melhorias (27/09/2026)
 

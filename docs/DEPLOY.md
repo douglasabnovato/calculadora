@@ -1,12 +1,12 @@
 # Deploy · Calculadora (calcAPP)
 
-Atualizado em 16/11/2026.
+Atualizado em 25/12/2026.
 
 ## Estado
 
 - Site: https://calculadora-thema.netlify.app/ (HTTP 200 em 16/11/2026, `<title>Calculadora · calcAPP</title>`).
 - Hospedagem: Netlify, plano gratuito, site estático. Sem backend, sem banco, sem segredo no código.
-- A Netlify publica a cada push na `main`. A `main` só recebe mudança por PR, com o check `raiz` verde (ruleset `principal-protegida`).
+- A Netlify publica a cada push na `main`. A `main` só recebe mudança por PR, com os checks `raiz` e `e2e` verdes (ruleset `principal-protegida`, conferido em 25/12/2026).
 - O que falta (responsável, #18): a Netlify publicar só depois de o CI passar **na própria `main`**. Hoje ela não espera o run da `main`.
 
 ## Configuração versionada
@@ -52,8 +52,8 @@ Nada aqui exige plano pago. Não cole o endereço do build hook em issue, PR ou 
 4. **Conferir.**
    1. Depois do próximo merge na `main`, abra **Actions → CI** e veja o job `publicar` com a linha "Build hook chamado.".
    2. Na Netlify, **Deploys** mostra um deploy com a origem "build hook".
-   3. Nos PRs, o job `publicar` aparece como "skipped": ele só roda em push na `main`, com `needs: [raiz, e2e]`. Um teste quebrado não chega à `main`, porque o ruleset exige o `raiz` verde no PR (e o `e2e`, depois da #30).
-5. **Exigir o teste no navegador antes do merge** (#30): em **Settings → Rules → Rulesets → principal-protegida → Require status checks to pass**, adicione o check `e2e` ao lado do `raiz` e salve.
+   3. Nos PRs, o job `publicar` aparece como "skipped": ele só roda em push na `main`, com `needs: [raiz, e2e]`. Um teste quebrado não chega à `main`, porque o ruleset exige o `raiz` e o `e2e` verdes no PR.
+5. **Exigir o teste no navegador antes do merge** (#30): feito em 25/12/2026.
 
 Fontes: [Netlify, Build hooks](https://docs.netlify.com/build/configure-builds/build-hooks/); [Netlify, Ignore builds](https://docs.netlify.com/build/configure-builds/ignore-builds/); [Netlify, variáveis do build (`INCOMING_HOOK_URL`)](https://docs.netlify.com/build/configure-builds/environment-variables/); [Netlify, Stop or activate builds](https://docs.netlify.com/build/configure-builds/stop-or-activate-builds/) (com builds parados, o hook não publica); [Netlify, File-based configuration](https://docs.netlify.com/build/configure-builds/file-based-configuration/).
 
@@ -66,6 +66,7 @@ Fontes: [Netlify, Build hooks](https://docs.netlify.com/build/configure-builds/b
 
 ## Histórico
 
+- 25/12/2026: check `e2e` obrigatório na `main`, ao lado do `raiz` (#30), e atualizações de segurança do Dependabot ligadas (#31).
 - 03/11/2026: o endereço do Render dava 404; o site passou para a Netlify e o `render.yaml` saiu do repositório.
 - 10/11/2026: ruleset `principal-protegida` na `main` (PR obrigatório e check `raiz`).
 - 16/11/2026: `netlify.toml`, job `e2e` e job `publicar` (build hook opcional) no CI.
