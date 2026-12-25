@@ -2,13 +2,13 @@
 
 [![CI](https://github.com/douglasabnovato/calculadora/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/douglasabnovato/calculadora/actions/workflows/ci.yml)
 
-Calculadora para o navegador, feita em React. Funciona com o mouse e com o teclado, mostra os números em português e tem tema claro e escuro.
+Calculadora para o navegador, feita em React. Funciona com o mouse e com o teclado, mostra os números em português e tem tema claro (Vivo) e escuro (Dark).
 
 **Use agora:** [calculadora-thema.netlify.app](https://calculadora-thema.netlify.app/)
 
 <p align="center">
-  <img alt="Calculadora no tema Vivo, com a conta 12 × 3 no visor" src="./.github/tela-2026-12-25.png" width="300">
-  <img alt="Calculadora no tema Dark, com a mesma conta no visor" src="./.github/tela-2026-12-25-dark.png" width="300">
+  <img alt="Calculadora no tema claro (Vivo), com a conta 12 × 3 no visor" src="./.github/tela-2026-12-25.png" width="300">
+  <img alt="Calculadora no tema escuro (Dark), com a mesma conta no visor" src="./.github/tela-2026-12-25-dark.png" width="300">
 </p>
 
 Projeto de estudo. O que ele precisa cumprir, com a prova de cada item, está em [docs/MVP.md](docs/MVP.md).
