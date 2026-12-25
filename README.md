@@ -84,7 +84,7 @@ Os mesmos testes rodam no [CI](https://github.com/douglasabnovato/calculadora/ac
 - **A regra de cálculo fica fora da tela.** É uma máquina de estados em [`src/core/calculator.js`](src/core/calculator.js), uma função pura que se testa sem abrir a página.
 - **Sem `eval`.** Cada operação é calculada por código próprio.
 - **Teclado e leitor de tela desde o começo.** As teclas têm nome falado, o foco é visível e o visor anuncia o resultado.
-- **Os alertas de segurança das ferramentas de desenvolvimento foram aceitos por escrito**, porque não chegam ao site: [ADR-004](docs/adr/ADR-004-alertas-de-desenvolvimento-aceitos.md) e [ADR-005](docs/adr/ADR-005-alertas-de-desenvolvimento-de-dezembro.md).
+- **Alertas de segurança das ferramentas de desenvolvimento têm decisão escrita.** O que dá para atualizar sem versão maior é corrigido; o resto é aceito, porque não chega ao site: [ADR-004](docs/adr/ADR-004-alertas-de-desenvolvimento-aceitos.md) e [ADR-005](docs/adr/ADR-005-alertas-de-desenvolvimento-de-dezembro.md).
 
 O desenho completo e as outras decisões estão em [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
 
