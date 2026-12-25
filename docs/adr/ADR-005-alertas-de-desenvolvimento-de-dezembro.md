@@ -37,9 +37,9 @@ O `terser` escreve o JavaScript que vai ao ar, mas o pacote em si não vai. O al
 
 Aceitar os 11, pela mesma regra da ADR-004: não atrapalham a produção. Os alertas seguem abertos no GitHub. A correção de verdade é trocar o Create React App pelo Vite (#22).
 
-## Alternativa que não foi escolhida
+## Melhoria possível
 
-Cinco dos 11 têm correção dentro da faixa que os pacotes pais já aceitam: #60, #61, #64, #71 e #77. Atualizar só o `package-lock.json` resolveria esses cinco, sem versão maior. Os outros seis, com o crítico (#66), dependem da troca do Create React App pelo Vite (#22).
+Cinco dos 11 têm correção dentro da faixa que os pacotes pais já aceitam: #60, #61, #64, #71 e #77. Atualizar só o `package-lock.json` resolveria esses cinco, sem versão maior. Fica como melhoria, junto da #22, e não foi feita agora. Os outros seis, com o crítico (#66), dependem da troca do Create React App pelo Vite (#22).
 
 ## Consequências
 
