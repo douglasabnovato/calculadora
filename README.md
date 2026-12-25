@@ -88,12 +88,21 @@ Os mesmos testes rodam no [CI](https://github.com/douglasabnovato/calculadora/ac
 
 O desenho completo e as outras decisões estão em [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
 
+## O que aprendi
+
+- **Separar a conta da tela.** As regras da calculadora ficam em `src/core/calculator.js`, e os componentes só mostram o resultado. Assim, a conta é testada sem abrir o navegador.
+- **Testar o caminho da pessoa, não só a função.** Além dos testes de unidade, um teste no navegador faz a conta como um usuário faria. Ele roda antes de cada mudança chegar à principal.
+- **Acessibilidade se mede.** O axe achou um erro que o olho não via: a tecla AC era lida com um nome diferente do que está escrito nela.
+- **Nem todo alerta de segurança chega ao site.** Com o `react-scripts` nas dependências de desenvolvimento, a auditoria do que é publicado passou de 43 alertas para 0. Os que sobraram ficaram registrados com o motivo.
+- **O que eu faria diferente:** começaria com o Vite, e não com o Create React App. A troca está planejada na issue 22.
+
+**Futuro do projeto:** continua como projeto de estudo (decisão de 25/12/2026).
+
 ## Próximos passos
 
 - [#22](https://github.com/douglasabnovato/calculadora/issues/22) Trocar o Create React App pelo Vite, o que tira os alertas das ferramentas de desenvolvimento.
 - [#33](https://github.com/douglasabnovato/calculadora/issues/33) Conferir com um leitor de tela real.
 - [#19](https://github.com/douglasabnovato/calculadora/issues/19) Mostrar o histórico das últimas contas.
-- [#18](https://github.com/douglasabnovato/calculadora/issues/18) Publicar só depois de o CI passar na `main`.
 
 ## Documentação
 
