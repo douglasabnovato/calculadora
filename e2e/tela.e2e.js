@@ -31,6 +31,19 @@ test("celular: sem rolagem lateral, e os botões têm 44 px ou mais", async ({ p
   }
 });
 
+test("a 320 px, com a letra reserva mais larga, o cabeçalho cabe na tela", async ({ page }) => {
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, (rota) => rota.abort());
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/");
+  await page.addStyleTag({ content: '* { font-family: Verdana, "DejaVu Sans" !important; }' });
+  for (const nome of ["Usar tema escuro", "Usar tema claro"]) {
+    const botao = page.getByRole("button", { name: nome });
+    await expect(botao).toBeVisible();
+    expect(await semRolagemLateral(page)).toBe(true);
+    await botao.click();
+  }
+});
+
 test("a 320 px, conta comprida e aviso de erro da cópia cabem no visor", async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(Navigator.prototype, "clipboard", { get: () => undefined, configurable: true });
