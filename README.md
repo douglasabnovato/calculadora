@@ -7,9 +7,12 @@ Calculadora para o navegador, feita em React. Funciona com o mouse e com o tecla
 **Use agora:** [calculadora-thema.netlify.app](https://calculadora-thema.netlify.app/)
 
 <p align="center">
-  <img alt="Calculadora no tema claro, com a conta 12 × 3 no visor" src="./.github/tela-2026-12-25.png" width="300">
-  <img alt="Calculadora no tema escuro, com a mesma conta no visor" src="./.github/tela-2026-12-25-dark.png" width="300">
+  <img alt="Calculadora no computador, no tema claro, com a conta 12 × 3 no visor" src="./.github/tela-computador-2026-12-26.jpg" width="460">
+  <img alt="Calculadora no celular, a 375 px, no tema claro, com a mesma conta" src="./.github/tela-celular-2026-12-26.jpg" width="180">
+  <img alt="Calculadora no celular, no tema escuro, com a mesma conta" src="./.github/tela-escura-2026-12-26.jpg" width="180">
 </p>
+
+*Telas do site no ar em 26/12/2026.*
 
 Projeto de estudo. O que ele precisa cumprir, com a prova de cada item, está em [docs/MVP.md](docs/MVP.md).
 
