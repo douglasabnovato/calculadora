@@ -2,6 +2,8 @@
 
 > **Registro histórico, de 30/10/2026.** As situações da tabela são daquele dia. O estado de hoje está em [MVP.md](MVP.md).
 
+> **Decisão de 25/12/2026, do responsável:** a calculadora continua como projeto de estudo e não será arquivada. O que ela ensinou está no [README](../README.md#o-que-aprendi). Isso fecha a etapa 5 da tabela.
+
 > Criado em 30/10/2026. Diagnóstico em `AVALIACAO.md`.
 
 ## Objetivo

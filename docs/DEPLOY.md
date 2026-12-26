@@ -7,7 +7,7 @@ Atualizado em 25/12/2026.
 - Site: https://calculadora-thema.netlify.app/ (HTTP 200 em 16/11/2026, `<title>Calculadora · calcAPP</title>`).
 - Hospedagem: Netlify, plano gratuito, site estático. Sem backend, sem banco, sem segredo no código.
 - A Netlify publica a cada push na `main`. A `main` só recebe mudança por PR, com os checks `raiz` e `e2e` verdes (ruleset `principal-protegida`, conferido em 25/12/2026).
-- O que falta (responsável, #18): a Netlify publicar só depois de o CI passar **na própria `main`**. Hoje ela não espera o run da `main`.
+- Com essa prova, o responsável decidiu fechar a #18 em 25/12/2026. A Netlify não espera o run da própria `main`; o passo a passo abaixo é opcional.
 
 ## Configuração versionada
 
@@ -32,7 +32,7 @@ npx playwright install chromium
 npm run test:e2e              # Playwright + axe sobre o build, porta 4317
 ```
 
-## Passo a passo do responsável: publicar só depois do CI (#18)
+## Passo a passo do responsável: publicar só depois do CI (opcional; era a #18)
 
 Nada aqui exige plano pago. Não cole o endereço do build hook em issue, PR ou chat: ele funciona como senha.
 
