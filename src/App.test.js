@@ -8,12 +8,11 @@ import App from "./App";
 describe("App", () => {
   beforeEach(() => window.localStorage.clear());
 
-  test("alterna o tema, informa aria-pressed e salva a escolha", () => {
+  test("alterna o tema, diz no botão o que o clique faz e salva a escolha", () => {
     const { container } = render(<App />);
-    const toggle = screen.getByRole("button", { name: /Modo Dark/ });
-    expect(toggle).toHaveAttribute("aria-pressed", "false");
+    const toggle = screen.getByRole("button", { name: "Usar tema escuro" });
     fireEvent.click(toggle);
-    expect(screen.getByRole("button", { name: /Modo Vivo/ })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Usar tema claro" })).toBeInTheDocument();
     expect(container.querySelector(".app-container")).toHaveClass("dark");
     expect(window.localStorage.getItem("calculadora:tema")).toBe("dark");
   });

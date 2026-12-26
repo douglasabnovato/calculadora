@@ -25,6 +25,7 @@
   background: transparent;
   border: 1px solid currentColor;
   border-radius: 8px;
+  min-height: 44px;
   padding: 8px 16px;
   font-size: 1rem;
   font-weight: bold;
@@ -44,6 +45,27 @@
 
 @media (max-width: 480px) {
   .header {
+    gap: 12px;
     padding: 16px 20px;
   }
+
+  .theme-toggle {
+    padding: 8px 10px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
 }
+
+/* Tela de 320 a 360 px: a letra reserva, usada até a Roboto chegar, é mais larga; se faltar lugar, o botão desce */
+@media (max-width: 360px) {
+  .header {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px 12px;
+  }
+
+  .logo {
+    font-size: 1.4rem;
+  }
+}
+/* fim de Header.css */

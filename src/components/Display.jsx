@@ -19,7 +19,7 @@ export default function Display({ value, expression, isError, onCopy, copyMessag
             onMouseDown={(event) => event.preventDefault()}
             onClick={onCopy}
           >
-            ⧉
+            <span aria-hidden="true">⧉ </span>Copiar
           </button>
         ) : null}
         <span className="display-status" role="status">{copyMessage}</span>
