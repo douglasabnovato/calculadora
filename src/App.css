@@ -13,3 +13,26 @@
   align-items: center;
   padding: 20px;
 }
+
+/* Celular e tablet: uma coluna; o que vier depois da calculadora entra abaixo dela */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
+/* Tela larga: a coluna da esquerda está reservada para os atalhos (#56) e a da direita para o histórico (#19).
+   Quando chegarem, a calculadora não muda de lugar nem de tamanho */
+@media (min-width: 1100px) {
+  .workspace {
+    grid-template-columns: minmax(260px, 1fr) minmax(0, 440px) minmax(260px, 1fr);
+    max-width: 1200px;
+  }
+
+  .workspace > .calculator {
+    grid-column: 2;
+  }
+}
+/* fim de App.css */

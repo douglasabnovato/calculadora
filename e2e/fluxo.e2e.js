@@ -55,7 +55,7 @@ test("tema escuro: segue o sistema, troca pelo botão, fica salvo e passa no axe
   await expect(visor(page)).toHaveText("2,5");
   await expectNoAxeViolations(page);
 
-  await page.getByRole("button", { name: "Modo Vivo" }).click();
+  await page.getByRole("button", { name: "Usar tema claro" }).click();
   await expect(app(page)).toHaveClass(/\bvivo\b/);
   await page.reload();
   await expect(app(page)).toHaveClass(/\bvivo\b/);
@@ -68,7 +68,7 @@ test("teclado: Tab com foco visível, conta, Ctrl+C e Esc", async ({ page }) => 
 
   /* Foco visível medido em cada elemento focado por Tab (sem chamar focus() por script). */
   const alvos = [
-    page.getByRole("button", { name: "Modo Dark" }),
+    page.getByRole("button", { name: "Usar tema escuro" }),
     page.getByRole("button", { name: "Copiar resultado" }),
     page.getByRole("button", { name: "AC, limpar tudo" }),
   ];
@@ -105,7 +105,7 @@ test("erro: divisão por zero anuncia o alerta e passa no axe nos dois temas", a
   await expect(page.getByRole("button", { name: "Copiar resultado" })).toHaveCount(0);
   await expectNoAxeViolations(page);
 
-  await page.getByRole("button", { name: "Modo Dark" }).click();
+  await page.getByRole("button", { name: "Usar tema escuro" }).click();
   await expect(app(page)).toHaveClass(/\bdark\b/);
   await expectNoAxeViolations(page);
 

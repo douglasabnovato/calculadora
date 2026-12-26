@@ -4,7 +4,7 @@
 import React from "react";
 import "./Header.css";
 
-/* Cabeçalho; aria-pressed informa se o modo escuro está ativo. */
+/* Cabeçalho; o nome do botão diz o que o clique faz, por isso não há aria-pressed. */
 export default function Header({ theme, toggleTheme }) {
   const isDark = theme === "dark";
   return (
@@ -13,9 +13,9 @@ export default function Header({ theme, toggleTheme }) {
         <span className="logo-highlight">calc</span>
         <span className="logo-text">APP</span>
       </div>
-      <button type="button" onClick={toggleTheme} className="theme-toggle" aria-pressed={isDark}>
+      <button type="button" onClick={toggleTheme} className="theme-toggle">
         <span aria-hidden="true">{isDark ? "☀️ " : "🌙 "}</span>
-        {isDark ? "Modo Vivo" : "Modo Dark"}
+        {isDark ? "Usar tema claro" : "Usar tema escuro"}
       </button>
     </header>
   );

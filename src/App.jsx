@@ -41,7 +41,10 @@ export default function App() {
       <Header theme={theme} toggleTheme={toggleTheme} />
       <main className="main-content">
         <h1 className="sr-only">Calculadora</h1>
-        <Calculator />
+        {/* Três colunas em tela larga: a calculadora fica no meio, e os lados são o lugar dos atalhos (#56) e do histórico (#19) */}
+        <div className="workspace">
+          <Calculator />
+        </div>
       </main>
       <Footer />
     </div>
