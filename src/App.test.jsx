@@ -1,5 +1,5 @@
 /*
- * App.test.js · layout, troca de tema e persistência da escolha.
+ * App.test.jsx · layout, troca de tema e persistência da escolha.
  */
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
@@ -37,4 +37,4 @@ describe("App", () => {
     expect(screen.getByText("calc")).toBeInTheDocument();
   });
 });
-/* fim de App.test.js */
+/* fim de App.test.jsx */

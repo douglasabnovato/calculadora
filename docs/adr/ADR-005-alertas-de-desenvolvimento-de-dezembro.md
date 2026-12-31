@@ -2,7 +2,7 @@
 
 - **Situação:** Aceita.
 - **Data:** 25/12/2026.
-- **Decisão do responsável, repassada pelo Líder em 25/12/2026:** "Aceitar os 11"
+- **Decisão do responsável:** aceite digitado por Douglas em 25/12/2026, às 16h08, na conversa com o Líder: "Aceitar os 11"
 - **Revisão, no mesmo dia:** 6 dos 11 passaram a corrigidos, só no `package-lock.json`. O aceite vale para os outros 5: #66, #76, #79, #82 e #84.
 - **Alcance:** só este repositório e só o registro. Os alertas não foram dispensados no GitHub.
 - **Complementa:** a [ADR-004](ADR-004-alertas-de-desenvolvimento-aceitos.md), que cobre os alertas de 16/11/2026.
@@ -62,3 +62,7 @@ As versões são as que o Dependabot propôs nos PRs #47 a #51. Aqueles PRs falh
 - Na troca pelo Vite (#22).
 - Se algum desses pacotes aparecer em `npm ls --omit=dev`.
 - Se surgir alerta novo: ele não entra aqui.
+
+## Nota de 27/12/2026
+
+A [ADR-006](ADR-006-vite-no-lugar-do-create-react-app.md) troca o `react-scripts` pelo Vite. Quando ela chegar à `main`, os alertas desta ADR saem, e nenhum aceite de risco daqui continua necessário.

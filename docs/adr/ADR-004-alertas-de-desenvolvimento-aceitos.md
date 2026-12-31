@@ -49,3 +49,23 @@ Aceitar os 21 alertas acima. Eles não atrapalham a produção: nenhum vai para 
 - Se surgir correção sem versão maior dentro do `react-scripts` 5.
 - Na migração do Create React App para o Vite (#22), que resolve os 21 de uma vez.
 - Se aparecer alerta novo em pacote de runtime: esse não entra aqui e vai para correção.
+
+## Nota de 26/12/2026
+
+Dos 21 alertas desta ADR, 19 seguiam abertos. O bloco `overrides` do `package.json` corrige 13 deles, sem trocar o `react-scripts`:
+
+| Pacote fixado | Alertas |
+|---|---|
+| `resolve-url-loader` 5.0.0, que usa o `postcss` 8 | #2, #7, #16, #17 e #18 |
+| `@svgr/webpack` 6.5.1, que usa o `svgo` 2.8.4 | #15, #19 e #20 |
+| `serialize-javascript` 7.1.6 | #5, #11 e #35 |
+| `uuid` 11.1.1 | #10 |
+| `@tootallnate/once` 2.0.1 | #9 |
+
+Seguem 6, à espera do aceite do responsável, todos médios e do `webpack-dev-server` 4.15.2: #3, #4, #8, #12, #13 e #14. A correção está na versão 5, que o `react-scripts` 5.0.1 não aceita: a configuração dele usa opções que a 5 removeu. Eles só existem no `npm start` local e saem com a troca pelo Vite (#22).
+
+O bloco `overrides` sai junto com o `react-scripts`.
+
+## Nota de 27/12/2026
+
+A [ADR-006](ADR-006-vite-no-lugar-do-create-react-app.md) troca o `react-scripts` pelo Vite. Quando ela chegar à `main`, os alertas desta ADR saem, e nenhum aceite de risco daqui continua necessário.

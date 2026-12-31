@@ -1,5 +1,5 @@
 /*
- * index.js · ponto de entrada (React 18, createRoot).
+ * index.jsx · ponto de entrada (React 18, createRoot).
  */
 import React from "react";
 import { createRoot } from "react-dom/client";
@@ -11,4 +11,4 @@ createRoot(document.getElementById("root")).render(
     <App />
   </React.StrictMode>
 );
-/* fim de index.js */
+/* fim de index.jsx */
