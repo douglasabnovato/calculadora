@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#ea1d2c" />
     <meta name="description" content="Calculadora web acessível: operações básicas, teclado físico e temas claro e escuro." />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon-32x32.png" />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
-    <link rel="manifest" href="%PUBLIC_URL%/site.webmanifest" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <!-- Fonte só depois do load: pedir o CSS dela antes atrasava a primeira pintura em cerca de 2 s no perfil móvel -->
     <script>
       window.addEventListener("load", function () {
@@ -27,7 +27,26 @@
   </head>
   <body>
     <noscript>Ative o JavaScript para usar a calculadora.</noscript>
+    <!-- Só aparece se o React não montar: navegador antigo ou arquivo que não chegou. O script usa sintaxe antiga de propósito -->
+    <p id="aviso-navegador" role="alert" style="display: none; margin: 0; padding: 12px 16px; background: #fff3cd; color: #333; text-align: center"></p>
+    <script>
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          if (document.querySelector(".workspace")) return;
+          var notice = document.getElementById("aviso-navegador");
+          notice.style.display = "block";
+          notice.textContent = "A calculadora não abriu. Recarregue a página. Se continuar assim, atualize o navegador.";
+          /* Se o React montar mais tarde, num aparelho lento, o aviso sai. */
+          var timer = setInterval(function () {
+            if (!document.querySelector(".workspace")) return;
+            notice.style.display = "none";
+            clearInterval(timer);
+          }, 500);
+        }, 2000);
+      });
+    </script>
     <!-- Primeira pintura sem esperar o JavaScript; o React substitui este conteúdo ao montar -->
     <div id="root"><div class="app-container vivo"><header class="header"><div class="logo" aria-label="calc APP"><span class="logo-highlight">calc</span><span class="logo-text">APP</span></div><button type="button" class="theme-toggle"><span aria-hidden="true">🌙 </span>Usar tema escuro</button></header><main class="main-content"><h1 class="sr-only">Calculadora</h1><section class="calculator" aria-label="Calculadora"><div class="display "><span class="display-expression" aria-hidden="true"></span><output class="display-value" aria-live="polite">0</output></div><button type="button" class="button double" aria-label="Limpar tudo">AC</button><button type="button" class="button" aria-label="Apagar último dígito">⌫</button><button type="button" class="button operation" aria-label="Dividir">÷</button><button type="button" class="button">7</button><button type="button" class="button">8</button><button type="button" class="button">9</button><button type="button" class="button operation" aria-label="Multiplicar">×</button><button type="button" class="button">4</button><button type="button" class="button">5</button><button type="button" class="button">6</button><button type="button" class="button operation" aria-label="Subtrair">−</button><button type="button" class="button">1</button><button type="button" class="button">2</button><button type="button" class="button">3</button><button type="button" class="button operation" aria-label="Somar">+</button><button type="button" class="button double">0</button><button type="button" class="button" aria-label="Vírgula decimal">,</button><button type="button" class="button operation" aria-label="Igual">=</button></section></main><footer class="footer"><p>Feito com ❤️ por Douglas A B Novato 👋🏽 <a href="https://www.linkedin.com/in/douglasabnovato/" target="_blank" rel="noopener noreferrer">Entre em contato!</a></p></footer></div></div>
+    <script type="module" src="/src/index.jsx"></script>
   </body>
 </html>

@@ -1,5 +1,5 @@
 /*
- * Calculator.test.js · integração da interface com a FSM (clique e teclado físico).
+ * Calculator.test.jsx · integração da interface com a FSM (clique e teclado físico).
  */
 import React from "react";
 import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
@@ -76,7 +76,7 @@ describe("Copiar resultado", () => {
   });
 
   test("o botão copia o resultado com vírgula e anuncia na região de status", async () => {
-    const writeText = jest.fn().mockResolvedValue(undefined);
+    const writeText = vi.fn().mockResolvedValue(undefined);
     setClipboard({ writeText });
     render(<Calculator />);
     ["7", "/", "2", "Enter"].forEach((key) => fireEvent.keyDown(window, { key }));
@@ -86,7 +86,7 @@ describe("Copiar resultado", () => {
   });
 
   test("Ctrl+C sem texto selecionado copia o resultado", async () => {
-    const writeText = jest.fn().mockResolvedValue(undefined);
+    const writeText = vi.fn().mockResolvedValue(undefined);
     setClipboard({ writeText });
     render(<Calculator />);
     ["4", "2"].forEach((key) => fireEvent.keyDown(window, { key }));
@@ -96,9 +96,9 @@ describe("Copiar resultado", () => {
   });
 
   test("Ctrl+C com texto selecionado fica com o navegador", () => {
-    const writeText = jest.fn().mockResolvedValue(undefined);
+    const writeText = vi.fn().mockResolvedValue(undefined);
     setClipboard({ writeText });
-    const spy = jest.spyOn(window, "getSelection").mockReturnValue({ toString: () => "Calculadora" });
+    const spy = vi.spyOn(window, "getSelection").mockReturnValue({ toString: () => "Calculadora" });
     try {
       render(<Calculator />);
       fireEvent.keyDown(window, { key: "c", ctrlKey: true });
@@ -109,7 +109,7 @@ describe("Copiar resultado", () => {
   });
 
   test("Ctrl+Shift+C fica com o navegador", () => {
-    const writeText = jest.fn().mockResolvedValue(undefined);
+    const writeText = vi.fn().mockResolvedValue(undefined);
     setClipboard({ writeText });
     render(<Calculator />);
     fireEvent.keyDown(window, { key: "C", ctrlKey: true, shiftKey: true });
@@ -118,7 +118,7 @@ describe("Copiar resultado", () => {
 
   test("cópia que termina depois de uma tecla nova não mostra mensagem velha", async () => {
     let finish;
-    const writeText = jest.fn(() => new Promise((resolve) => { finish = resolve; }));
+    const writeText = vi.fn(() => new Promise((resolve) => { finish = resolve; }));
     setClipboard({ writeText });
     render(<Calculator />);
     fireEvent.keyDown(window, { key: "4" });
@@ -141,7 +141,7 @@ describe("Copiar resultado", () => {
   });
 
   test("em erro não há botão de copiar e Ctrl+C não copia a mensagem", () => {
-    const writeText = jest.fn().mockResolvedValue(undefined);
+    const writeText = vi.fn().mockResolvedValue(undefined);
     setClipboard({ writeText });
     render(<Calculator />);
     ["8", "/", "0", "Enter"].forEach((key) => fireEvent.keyDown(window, { key }));
@@ -150,4 +150,4 @@ describe("Copiar resultado", () => {
     expect(writeText).not.toHaveBeenCalled();
   });
 });
-/* fim de Calculator.test.js */
+/* fim de Calculator.test.jsx */

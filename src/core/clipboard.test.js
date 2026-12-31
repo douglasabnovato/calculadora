@@ -5,7 +5,7 @@ import { copyText, COPY_OK, COPY_UNAVAILABLE, COPY_DENIED } from "./clipboard";
 
 describe("copyText", () => {
   test("copia o texto e devolve a mensagem de sucesso", async () => {
-    const writeText = jest.fn().mockResolvedValue(undefined);
+    const writeText = vi.fn().mockResolvedValue(undefined);
     await expect(copyText("3,5", { writeText })).resolves.toEqual({ ok: true, message: COPY_OK });
     expect(writeText).toHaveBeenCalledWith("3,5");
   });
@@ -16,7 +16,7 @@ describe("copyText", () => {
   });
 
   test("com a permissão negada, devolve erro claro", async () => {
-    const writeText = jest.fn().mockRejectedValue(new Error("NotAllowedError"));
+    const writeText = vi.fn().mockRejectedValue(new Error("NotAllowedError"));
     await expect(copyText("3,5", { writeText })).resolves.toEqual({ ok: false, message: COPY_DENIED });
   });
 });

@@ -15,19 +15,20 @@ Atualizado em 25/12/2026.
 |---|---|
 | `netlify.toml` | Comando `npm run build`, pasta `build` e Node 22, iguais aos do CI |
 | `.github/workflows/ci.yml` | Jobs `raiz` (auditoria, testes, build) e `e2e` (Playwright com axe). O job `publicar` chama o build hook da Netlify só na `main`, depois dos dois, e só se o segredo `NETLIFY_BUILD_HOOK` existir |
-| `package.json` | `"homepage": "."`: caminhos relativos no build |
+| `vite.config.mjs` | `base: "./"`: caminhos relativos no build, que sai em `build/` |
+| `package.json` | Comandos de build, testes e lint |
 
 O job `raiz` roda `npm audit --omit=dev` sem `--audit-level`: qualquer alerta novo numa dependência de produção (`react`, `react-dom`, `web-vitals`) deixa o CI vermelho, mesmo sem mudança no código. É de propósito. Quando quebrar, atualizar a dependência em patch ou minor num PR; se só houver versão maior, abrir issue e decidir.
 
-O `react-scripts` está em `devDependencies`. A Netlify instala as dependências de desenvolvimento por padrão. Não defina `NODE_ENV=production` nas variáveis do site: o build quebraria.
+O Vite está em `devDependencies`. A Netlify instala as dependências de desenvolvimento por padrão. Não defina `NODE_ENV=production` nas variáveis do site: o build quebraria.
 
 ## Rodar e conferir localmente
 
 ```bash
 npm ci
 npm audit --omit=dev          # 0 vulnerabilidades
-npm test -- --watchAll=false  # Jest: regras, tela e teclado
-npm run build                 # pasta build/
+npm test                      # Vitest: regras, tela e teclado
+npm run build                 # lint e pasta build/
 npx playwright install chromium
 npm run test:e2e              # Playwright + axe sobre o build, porta 4317
 ```

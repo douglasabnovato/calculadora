@@ -5,7 +5,7 @@
 | Nível | Elemento | Descrição |
 |---|---|---|
 | Contexto | Pessoa → calcAPP | SPA estática, sem back-end e sem dados pessoais |
-| Contêiner | SPA React 18 (CRA 5) | Hospedada de graça na Netlify, com a pasta `build/` ([DEPLOY.md](DEPLOY.md)) |
+| Contêiner | SPA React 18 (Vite 8) | Hospedada de graça na Netlify, com a pasta `build/` ([DEPLOY.md](DEPLOY.md)) |
 | Componentes | `App` → `Header`, `Calculator`, `Footer`; `Calculator` → `Display`, `Button` | `Calculator` só despacha ações para a FSM |
 
 ```mermaid
@@ -27,14 +27,14 @@ src/
 │   └── clipboard.test.js    3 testes da cópia
 ├── main/
 │   ├── Calculator.jsx       componente de função com useReducer + teclado
-│   └── Calculator.test.js   14 testes de interface e teclado
+│   └── Calculator.test.jsx  14 testes de interface e teclado
 ├── components/              Button, Display (acessíveis), Header (aria-pressed), Footer
 ├── App.jsx                  tema com preferência do sistema + localStorage
-├── App.test.js              4 testes de tema e layout
-└── index.js                 React 18 (createRoot)
+├── App.test.jsx             4 testes de tema e layout
+└── index.jsx                React 18 (createRoot)
 ```
 
-São 51 testes no Jest. O teste no navegador (5, com axe) fica em `e2e/fluxo.e2e.js`.
+São 51 testes no Vitest. Os 13 testes no navegador, com axe, ficam em `e2e/`.
 
 ## 3. Modelo de estado (máquina de estados finita)
 
@@ -86,10 +86,10 @@ Regras numéricas:
 - **Decisão:** toda regra em `core/calculator.js` como função `(estado, ação) → estado`, usada com `useReducer`.
 - **Consequência:** os 30 testes da máquina de estados rodam sem renderizar nada; a UI fica só com apresentação e eventos.
 
-### ADR-002 — React 18 e react-scripts 5
+### ADR-002 — React 18 e react-scripts 5 (a parte do react-scripts foi substituída pela ADR-006)
 
 - **Decisão:** atualizar de CRA 4 / React 17 para CRA 5 / React 18, removendo `--openssl-legacy-provider`.
-- **Consequência:** roda em Node 18+ sem flags. A regra de lint `react-app/jest` foi retirada porque o `eslint-plugin-jest` resolvido na instalação atual quebra o build; os testes continuam rodando no Jest normalmente.
+- **Consequência:** roda em Node 18+ sem flags. (Desde 26/12/2026, o `package.json` pede Node 20 ou mais novo, e o README pede o 22.12 ou mais novo.) A regra de lint `react-app/jest` foi retirada porque o `eslint-plugin-jest` resolvido na instalação atual quebra o build; os testes continuam rodando no Jest normalmente.
 
 ### ADR-003 — Clique do mouse não rouba o foco
 
@@ -104,6 +104,10 @@ Registrada em arquivo próprio: [`adr/ADR-004-alertas-de-desenvolvimento-aceitos
 
 Registrada em arquivo próprio: [`adr/ADR-005-alertas-de-desenvolvimento-de-dezembro.md`](adr/ADR-005-alertas-de-desenvolvimento-de-dezembro.md). Dos 11 alertas que surgiram depois da ADR-004, 6 foram corrigidos no `package-lock.json` e 5 foram aceitos; nenhum chega ao site (25/12/2026).
 
+### ADR-006 — Vite no lugar do Create React App
+
+Registrada em arquivo próprio: [`adr/ADR-006-vite-no-lugar-do-create-react-app.md`](adr/ADR-006-vite-no-lugar-do-create-react-app.md). Tira os alertas da ADR-004 e da ADR-005, com as mesmas telas e a mesma pasta `build/` (27/12/2026).
+
 ## 6. Fora do escopo
 
 - Memória (M+/M−) e calculadora científica.
@@ -111,4 +115,3 @@ Registrada em arquivo próprio: [`adr/ADR-005-alertas-de-desenvolvimento-de-deze
 ## 7. Ainda não feito
 
 - Histórico de contas (#19).
-- Migração do CRA para o Vite (#22).
