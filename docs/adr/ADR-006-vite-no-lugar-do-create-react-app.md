@@ -1,7 +1,7 @@
 # ADR-006 — Vite no lugar do Create React App
 
 - **Data:** 27/12/2026
-- **Situação:** proposta; passa a valer quando chegar à `main` (issue #22)
+- **Situação:** em vigor na `main` desde 31/12/2026, às 19h29 (PR #63, issue #22)
 - **Substitui:** a parte do `react-scripts` 5 na ADR-002. A ADR-004 e a ADR-005 ficam como registro: os alertas delas saem com o `react-scripts`.
 
 ## Contexto
